@@ -3392,5 +3392,5 @@ Sections are collapsed by default to keep this README compact for large datasets
 
 ---
 
-> ⚙️ This README is **auto-generated** by [`scripts/sync_to_readme.py`](scripts/sync_to_readme.py) from the source data in `data/`. Do not edit manually — changes will be overwritten by the **sync-readme** GitHub Actions workflow.
+> ⚙️ This README is **auto-generated** by [`scripts/sync_to_readme.py`](scripts/sync_to_readme.py) from the source data in `data/`. Do not edit manually — changes will be overwritten by the **sync-readme** GitHub Actions workflow in [`atool3800-stack/project_20260813_015024_ff10007e`](https://github.com/atool3800-stack/project_20260813_015024_ff10007e).
 

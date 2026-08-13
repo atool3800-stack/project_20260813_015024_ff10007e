@@ -313,12 +313,13 @@ def render_tags() -> str:
     )
 
 
-def render_footer() -> str:
+def render_footer(owner: str, repo: str) -> str:
+    repo_url = f"https://github.com/{owner}/{repo}"
     return (
         "---\n\n"
         "> ⚙️ This README is **auto-generated** by [`scripts/sync_to_readme.py`](scripts/sync_to_readme.py) "
         "from the source data in `data/`. Do not edit manually — changes will be overwritten by the "
-        "**sync-readme** GitHub Actions workflow.\n"
+        f"**sync-readme** GitHub Actions workflow in [`{owner}/{repo}`]({repo_url}).\n"
     )
 
 
@@ -386,7 +387,7 @@ def main() -> None:
     sections.append(render_region_details(projects))
     sections.append(render_how_to_update())
     sections.append(render_tags())
-    sections.append(render_footer())
+    sections.append(render_footer(args.owner, args.repo))
 
     readme = "\n\n".join(sections) + "\n"
 
