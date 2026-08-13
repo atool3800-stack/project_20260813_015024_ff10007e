@@ -1,0 +1,46 @@
+# CI checks for the annual AU/NZ project-status repository.
+#
+# Ensures the committed README.md is always in sync with the source data and
+# that the source dataset is well-formed. Runs on every push and pull request.
+name: CI - Data & README sync check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-sync-check:
+    name: Validate data & README sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate source data
+        run: python scripts/validate_data.py data/projects_2025-26.csv
+
+      - name: Regenerate README and check for drift
+        run: |
+          python scripts/sync_to_readme.py \
+            --data data/projects_2025-26.csv \
+            --out /tmp/README.generated.md \
+            --fiscal-year 2025-26
+          if ! diff -q /tmp/README.generated.md README.md >/dev/null; then
+            echo "::error::README.md is out of sync with the source data."
+            echo "Run `python scripts/sync_to_readme.py` and commit the regenerated README.md."
+            exit 1
+          fi
+          echo "README.md is up to date."

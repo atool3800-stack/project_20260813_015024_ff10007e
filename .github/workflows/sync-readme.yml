@@ -1,0 +1,60 @@
+# Regenerates README.md from the annual AU/NZ project-status source data.
+name: Sync Annual Project Status to README
+
+on:
+  # Yearly refresh - runs at 00:00 UTC on 1 January (start of the annual cycle)
+  schedule:
+    - cron: "0 0 1 1 *"
+  # Manual trigger from the GitHub UI / API
+  workflow_dispatch:
+  # Re-sync whenever source data or generator scripts change
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "scripts/**"
+      - ".github/workflows/sync-readme.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-readme
+  cancel-in-progress: false
+
+jobs:
+  sync-readme:
+    name: Regenerate and commit README
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Regenerate README from source data
+        run: |
+          python scripts/sync_to_readme.py \
+            --data data/projects_2025-26.csv \
+            --out README.md \
+            --fiscal-year 2025-26 \
+            --owner ${{ github.repository_owner }} \
+            --repo ${{ github.event.repository.name }}
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "README.md is already up to date - nothing to commit."
+          else
+            git commit -m "docs: auto-sync annual project status overview [skip ci]"
+            git push
+          fi

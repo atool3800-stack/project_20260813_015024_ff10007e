@@ -1,0 +1,2 @@
+# Dependencies for the AU/NZ annual project-status sync & validation scripts.
+# The scripts use only the Python standard library, so this file is intentionally minimal.

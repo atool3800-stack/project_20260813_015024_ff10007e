@@ -1,0 +1,167 @@
+name: "Annual Project Update"
+description: "Standardised form for programme/project managers to submit the annual project status update."
+title: "[Annual Project Update FY2025-26] {{ region }} — {{ project_name }}"
+labels: ["annual-update", "project-status"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Annual project status update
+        One issue per project. Fields marked * are required.
+
+  - type: input
+    id: project_id
+    attributes:
+      label: "Project ID"
+      description: "Identifier from the source dataset, e.g. 202526-00123"
+      placeholder: "202526-00123"
+    validations:
+      required: true
+
+  - type: input
+    id: project_name
+    attributes:
+      label: "Project name"
+      placeholder: "e.g. Regional Hospital Redevelopment"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: region
+    attributes:
+      label: "Region"
+      options:
+        - Australian Government (Commonwealth)
+        - ACT
+        - NSW
+        - NT
+        - QLD
+        - SA
+        - TAS
+        - VIC
+        - WA
+        - New Zealand
+    validations:
+      required: true
+
+  - type: input
+    id: sector
+    attributes:
+      label: "Sector"
+      placeholder: "Health, Education, Transport, Community Services, Public Safety, …"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Priority"
+      options:
+        - "P1 · Critical"
+        - "P2 · High"
+        - "P3 · Medium"
+        - "P4 · Standard"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: "Annual status"
+      options:
+        - "Not Started"
+        - "In Progress"
+        - "On Track"
+        - "At Risk"
+        - "Delayed"
+        - "On Hold"
+        - "Completed"
+        - "Cancelled"
+    validations:
+      required: true
+
+  - type: input
+    id: progress
+    attributes:
+      label: "Delivery progress (%)"
+      placeholder: "0-100"
+    validations:
+      required: true
+
+  - type: input
+    id: owner
+    attributes:
+      label: "Owner / responsible agency"
+      placeholder: "e.g. NSW Health"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: budget
+    attributes:
+      label: "Budget range"
+      options:
+        - "<$1M"
+        - "$1M-$5M"
+        - "$5M-$20M"
+        - "$20M-$50M"
+        - "$50M-$100M"
+        - "$100M-$500M"
+        - ">$500M"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: "Annual risk level"
+      options:
+        - "Low"
+        - "Medium"
+        - "High"
+        - "Critical"
+    validations:
+      required: true
+
+  - type: input
+    id: milestone_delivered
+    attributes:
+      label: "Milestone delivered this year"
+      placeholder: "Name + date, e.g. Go-live - Q2 2026"
+    validations:
+      required: false
+
+  - type: input
+    id: milestone_next
+    attributes:
+      label: "Next milestone"
+      placeholder: "Name + date"
+    validations:
+      required: false
+
+  - type: textarea
+    id: achievements
+    attributes:
+      label: "Key achievements this year"
+      description: "What was delivered or progressed?"
+      placeholder: "…"
+    validations:
+      required: false
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: "Risks & issues"
+      description: "What is driving the current status / risk level?"
+      placeholder: "…"
+    validations:
+      required: false
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: "Changes since last annual update"
+      description: "Scope, budget, schedule or owner changes?"
+      placeholder: "…"
+    validations:
+      required: false
